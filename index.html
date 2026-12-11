@@ -13,13 +13,11 @@ main{padding:28px 20px 60px}.welcome{display:flex;gap:16px;align-items:center;ju
 .welcome strong{display:block;margin-bottom:4px}.welcome p{margin:0;color:var(--muted);font-size:14px;line-height:1.5}.count{background:var(--lav);color:#66539e;border-radius:14px;padding:12px 15px;font-weight:800;white-space:nowrap}
 .tabs{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}.tab{border:1px solid var(--line);background:white;color:#625b76;border-radius:12px;padding:11px 16px;font:inherit;font-weight:750;cursor:pointer}.tab.active{background:var(--purple);border-color:var(--purple);color:white}
 .panel{display:none}.panel.active{display:block}.toolbar{display:flex;margin:18px 0}input{width:100%;border:1px solid var(--line);border-radius:13px;padding:13px 15px;font:inherit;background:white;color:var(--ink);outline:none}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.item{background:white;border:1px solid var(--line);border-radius:18px;padding:17px;text-align:left;cursor:pointer;min-height:145px;color:inherit;transition:.18s}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.item{background:white;border:1px solid var(--line);border-radius:18px;padding:17px;text-align:left;cursor:pointer;min-height:145px;color:inherit;transition:.18s;font:inherit}
 .item:hover{transform:translateY(-2px);border-color:#cfc5e8;box-shadow:0 10px 24px #30234a0c}.num{display:inline-flex;width:34px;height:34px;border-radius:11px;background:var(--lav);align-items:center;justify-content:center;color:#6856a0;font-weight:800;font-size:13px}
 .item h3{font-size:16px;margin:13px 0 6px}.item p{font-size:13px;color:var(--muted);margin:0;line-height:1.45}.tag{display:inline-block;margin-top:12px;font-size:11px;font-weight:750;color:#6e6485;background:#f4f1f8;border-radius:20px;padding:5px 9px}
-.viewer{margin-top:26px;background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:none}.viewer.show{display:block}.viewerhead{padding:16px 18px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.viewerhead h2{font-size:18px;margin:0}.viewerhead p{font-size:12px;color:var(--muted);margin:5px 0 0}.btn{border:0;border-radius:11px;padding:10px 13px;font:inherit;font-size:13px;font-weight:750;cursor:pointer;text-decoration:none;display:inline-block}
-.primary{background:var(--purple);color:white}.soft{background:var(--lav);color:#5f4d96}iframe{width:100%;height:min(76vh,850px);border:0;background:#f1eff5}
-.notice{padding:16px 18px;background:#fff9ed;color:#795d2b;border:1px solid #f2e8d3;border-radius:14px;font-size:13px;line-height:1.55;margin:12px 0}
+.btn{border:0;border-radius:11px;padding:10px 13px;font:inherit;font-size:13px;font-weight:750;cursor:pointer;text-decoration:none;display:inline-block}
+.primary{background:var(--purple);color:white}.soft{background:var(--lav);color:#5f4d96}
 .studybox{background:white;border:1px solid var(--line);border-radius:20px;padding:22px;max-width:720px;margin:18px auto;text-align:center}
 .studybox h2{margin:5px 0 8px}.studybox .muted{color:var(--muted);font-size:14px}
 .flashcard{min-height:230px;border:1px solid #ded6f0;border-radius:18px;background:linear-gradient(135deg,#f1edfb,#fff8fb);display:flex;align-items:center;justify-content:center;padding:28px;font-size:20px;font-weight:700;line-height:1.5;cursor:pointer;white-space:pre-wrap}
@@ -27,54 +25,248 @@ main{padding:28px 20px 60px}.welcome{display:flex;gap:16px;align-items:center;ju
 .quizquestion{font-size:19px;font-weight:750;line-height:1.5;margin:18px 0}.answers{display:grid;gap:10px;text-align:left}.answer{border:1px solid var(--line);background:#fff;border-radius:12px;padding:13px 15px;font:inherit;text-align:left;cursor:pointer;color:var(--ink)}
 .answer:hover{border-color:#b7a9dc}.answer.correct{background:#edf8f0;border-color:#8ac39a}.answer.wrong{background:#fff0f0;border-color:#e2a0a0}
 .feedback{margin-top:15px;text-align:left;padding:13px;border-radius:12px;background:#f5f2fa;font-size:14px;line-height:1.5}.small{font-size:12px;color:var(--muted)}
+.notice{padding:14px 16px;background:#fff9ed;color:#795d2b;border:1px solid #f2e8d3;border-radius:14px;font-size:13px;line-height:1.55;margin:12px 0}
 footer{text-align:center;color:#9892a6;font-size:12px;padding:22px}
-@media(max-width:560px){header{padding:24px 20px}.welcome{align-items:flex-start}.count{font-size:12px;padding:10px}iframe{height:68vh}.flashcard{min-height:200px;font-size:18px}}
+
+/* ---- Tampilan materi (palet sama dengan beranda) ---- */
+.detail{display:none}.detail.show{display:block}
+.back{background:none;border:none;color:#66539e;font:inherit;font-weight:700;cursor:pointer;padding:6px 0;margin-bottom:8px}
+.dark{background:white;color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:14px}
+.dhead{display:flex;gap:14px;align-items:flex-start}
+.dnum{min-width:48px;height:48px;border-radius:14px;background:var(--lav);color:#6856a0;display:grid;place-items:center;font-weight:800;font-size:17px}
+.dbadges{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill{font-size:12px;border:1px solid var(--line);color:#6e6485;border-radius:999px;padding:3px 10px;background:#f4f1f8}
+.pill.ok{background:var(--mint);border-color:#b9e3d3;color:#2e6a55;cursor:pointer;font:inherit;font-size:12px}
+.pill.todo{background:white;cursor:pointer;font:inherit;font-size:12px;color:#6e6485}
+.dtitle{font-size:21px;font-weight:800;margin:10px 0 0;color:var(--ink)}
+.kw{background:var(--lav);color:#5f4d96;border-radius:6px;padding:1px 6px;font-weight:700}
+.keybox{margin-top:14px;background:var(--pink);border-left:4px solid var(--purple);border-radius:14px;padding:14px 16px}
+.keybox .lbl{color:#66539e;font-weight:700;font-size:14px;margin-bottom:6px}
+.keybox p{margin:0;color:var(--ink);line-height:1.6}
+.dsub{color:var(--ink);font-weight:700;margin:16px 0 6px;font-size:16px}
+.dark ul{margin:0;padding-left:22px;color:var(--ink)}.dark li{margin:8px 0;line-height:1.6}
+.dnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px}
+
+@media(max-width:560px){header{padding:24px 20px}.welcome{align-items:flex-start}.flashcard{min-height:200px;font-size:18px}}
 </style>
 </head>
 <body>
 <header><div class="top"><div class="brand">Ruang belajar · FKG</div><h1>Patomul Teori</h1><p class="sub">Tempat belajar Patologi Mulut dan Maksilofasial. Baca materi, hafalkan konsep, lalu uji pemahamanmu.</p></div></header>
 <main>
-<section class="welcome"><div><strong>Hai, selamat belajar! ✨</strong><p>Semua materi, flashcard, dan latihan soal akan dikumpulkan dalam satu tempat.</p></div><div class="count">13 Materi</div></section>
+<section class="welcome"><div><strong>Hai, selamat belajar! ✨</strong><p>Materi, flashcard, dan latihan soal ada di satu tempat.</p></div><div class="count" id="topicCount">13 Materi</div></section>
 <nav class="tabs" aria-label="Menu belajar">
-<button class="tab active" data-tab="materi">📚 Materi PDF</button><button class="tab" data-tab="flashcard">🗂️ Flashcard</button><button class="tab" data-tab="kuis">✍️ Kuis</button>
+<button class="tab active" data-tab="materi">📚 Materi</button><button class="tab" data-tab="flashcard">🗂️ Flashcard</button><button class="tab" data-tab="kuis">✍️ Kuis</button>
 </nav>
+
 <section class="panel active" id="materi">
-<div class="toolbar"><input id="search" type="search" placeholder="Cari materi..." aria-label="Cari materi"></div>
-<section class="grid" id="grid" aria-label="Daftar materi"></section>
-<section class="viewer" id="viewer"><div class="viewerhead"><div><h2 id="viewerTitle">Materi</h2><p id="viewerDesc">Dokumen PDF</p></div><div><a class="btn soft" id="newTab" target="_blank" rel="noopener">Buka tab baru ↗</a> <button class="btn primary" id="close">Tutup</button></div></div><iframe id="pdf" title="Penampil materi PDF"></iframe><div class="notice">Jika PDF tidak tampil di browser, tekan <b>Buka tab baru</b>. Pastikan nama file di GitHub sama persis dengan nama file pada daftar.</div></section>
+  <div id="list">
+    <div class="toolbar"><input id="search" type="search" placeholder="Cari materi..." aria-label="Cari materi"></div>
+    <section class="grid" id="grid" aria-label="Daftar materi"></section>
+  </div>
+  <div class="detail" id="detail">
+    <button class="back" id="backBtn">← Kembali ke daftar materi</button>
+    <div id="detailBody"></div>
+  </div>
 </section>
+
 <section class="panel" id="flashcard">
-<div class="notice" id="flashNotice">Flashcard interaktif sudah disiapkan. Konten kartu akan diisi berdasarkan 13 PPT Patomul setelah PDF-nya tersedia, supaya istilah dan jawabannya sesuai materi dosen.</div>
-<div class="studybox"><div class="small" id="flashTopic">FLASHCARD PATOMUL</div><h2 id="flashTitle">Kartu belajar belum tersedia</h2><div class="flashcard" id="flashFace" role="button" tabindex="0" aria-label="Balik kartu">Upload 13 PDF materi terlebih dahulu untuk membuat flashcard yang sesuai sumber.</div><div class="progress" id="flashProgress">0 / 0 kartu</div><div class="controls"><button class="btn soft" id="flashPrev">← Sebelumnya</button><button class="btn primary" id="flip">Lihat jawaban</button><button class="btn soft" id="flashNext">Berikutnya →</button><button class="btn soft" id="shuffle">Acak kartu</button></div></div>
+  <div class="studybox"><div class="small" id="flashTopic">FLASHCARD PATOMUL</div><h2 id="flashTitle">Flashcard</h2><div class="flashcard" id="flashFace" role="button" tabindex="0" aria-label="Balik kartu"></div><div class="progress" id="flashProgress"></div><div class="controls"><button class="btn soft" id="flashPrev">← Sebelumnya</button><button class="btn primary" id="flip">Lihat jawaban</button><button class="btn soft" id="flashNext">Berikutnya →</button><button class="btn soft" id="shuffle">Acak kartu</button></div></div>
 </section>
+
 <section class="panel" id="kuis">
-<div class="notice" id="quizNotice">Mode kuis pilihan ganda sudah disiapkan. Soal, kunci, dan pembahasan akan dibuat dari isi 13 PPT setelah PDF diunggah. Aku tidak akan mengarang soal di luar materi.</div>
-<div class="studybox"><div class="small">LATIHAN SOAL PATOMUL</div><h2 id="quizTitle">Kuis belum tersedia</h2><div class="quizquestion" id="question">Upload 13 PDF materi terlebih dahulu agar latihan soal dan pembahasannya benar-benar berdasarkan PPT.</div><div class="answers" id="answers"></div><div class="feedback" id="quizFeedback" hidden></div><div class="progress" id="quizProgress">0 soal</div><div class="controls"><button class="btn primary" id="nextQuestion" disabled>Soal berikutnya →</button></div></div>
+  <div class="studybox"><div class="small">LATIHAN SOAL PATOMUL</div><h2 id="quizTitle">Kuis</h2><div class="quizquestion" id="question"></div><div class="answers" id="answers"></div><div class="feedback" id="quizFeedback" hidden></div><div class="progress" id="quizProgress"></div><div class="controls"><button class="btn primary" id="nextQuestion" disabled>Soal berikutnya →</button></div></div>
 </section>
 </main>
 <footer>Patomul Teori · Teman belajar Patologi Mulut &amp; Maksilofasial</footer>
+
 <script>
-// PDF: simpan di folder "materi" dengan nama materi-01.pdf sampai materi-13.pdf.
-// Setelah isi PPT tersedia, tambahkan kartu ke flashcards dan soal ke quizData di bawah.
-const materials=Array.from({length:13},(_,i)=>({title:`Materi ${String(i+1).padStart(2,"0")}`,file:`materi-${String(i+1).padStart(2,"0")}.pdf`,desc:`PDF ${i+1} dari 13`}));
-const flashcards=[]; // Format: {topic:"Topik", front:"Pertanyaan", back:"Jawaban"}
-const quizData=[]; // Format: {topic:"Topik", question:"Soal", options:["A","B","C","D"], answer:0, explanation:"Pembahasan"}
-const grid=document.getElementById("grid"),viewer=document.getElementById("viewer"),pdf=document.getElementById("pdf");
-function openMaterial(m){const url="materi/"+encodeURIComponent(m.file);document.getElementById("viewerTitle").textContent=m.title;document.getElementById("viewerDesc").textContent=m.desc+" · "+m.file;pdf.src=url;document.getElementById("newTab").href=url;viewer.classList.add("show");viewer.scrollIntoView({behavior:"smooth",block:"start"});}
-function render(list){grid.innerHTML="";list.forEach(m=>{const n=materials.indexOf(m)+1,card=document.createElement("button");card.className="item";card.type="button";card.innerHTML=`<span class="num">${String(n).padStart(2,"0")}</span><h3></h3><p></p><span class="tag">Buka materi ↗</span>`;card.querySelector("h3").textContent=m.title;card.querySelector("p").textContent=m.desc;card.addEventListener("click",()=>openMaterial(m));grid.appendChild(card);});}
-document.getElementById("search").addEventListener("input",e=>{const q=e.target.value.toLowerCase().trim();render(materials.filter(m=>(m.title+" "+m.desc).toLowerCase().includes(q)));});
-document.getElementById("close").addEventListener("click",()=>{viewer.classList.remove("show");pdf.src="about:blank";});render(materials);
-document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".panel").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab));}));
-let fi=0,flipped=false;
-function showFlash(){const face=document.getElementById("flashFace");if(!flashcards.length){document.getElementById("flashTitle").textContent="Kartu belajar belum tersedia";face.textContent="Upload 13 PDF materi terlebih dahulu untuk membuat flashcard yang sesuai sumber.";document.getElementById("flashProgress").textContent="0 / 0 kartu";return;}const c=flashcards[fi];document.getElementById("flashTitle").textContent=c.topic||"Flashcard";face.textContent=flipped?c.back:c.front;document.getElementById("flip").textContent=flipped?"Lihat pertanyaan":"Lihat jawaban";document.getElementById("flashProgress").textContent=`${fi+1} / ${flashcards.length} kartu`;}
-function flip(){if(!flashcards.length)return;flipped=!flipped;showFlash();}
-document.getElementById("flip").addEventListener("click",flip);document.getElementById("flashFace").addEventListener("click",flip);document.getElementById("flashFace").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();flip();}});
-document.getElementById("flashPrev").addEventListener("click",()=>{if(!flashcards.length)return;fi=(fi-1+flashcards.length)%flashcards.length;flipped=false;showFlash();});
-document.getElementById("flashNext").addEventListener("click",()=>{if(!flashcards.length)return;fi=(fi+1)%flashcards.length;flipped=false;showFlash();});
-document.getElementById("shuffle").addEventListener("click",()=>{if(!flashcards.length)return;for(let i=flashcards.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[flashcards[i],flashcards[j]]=[flashcards[j],flashcards[i]];}fi=0;flipped=false;showFlash();});
-let qi=0,answered=false;
-function showQuestion(){const q=quizData[qi];const box=document.getElementById("answers"),fb=document.getElementById("quizFeedback"),next=document.getElementById("nextQuestion");box.innerHTML="";fb.hidden=true;next.disabled=true;answered=false;if(!quizData.length){document.getElementById("quizTitle").textContent="Kuis belum tersedia";document.getElementById("question").textContent="Upload 13 PDF materi terlebih dahulu agar latihan soal dan pembahasannya benar-benar berdasarkan PPT.";document.getElementById("quizProgress").textContent="0 soal";return;}document.getElementById("quizTitle").textContent=q.topic||"Latihan soal";document.getElementById("question").textContent=q.question;document.getElementById("quizProgress").textContent=`Soal ${qi+1} dari ${quizData.length}`;q.options.forEach((opt,i)=>{const b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+i)+". "+opt;b.addEventListener("click",()=>{if(answered)return;answered=true;[...box.children].forEach((el,j)=>{el.disabled=true;if(j===q.answer)el.classList.add("correct");else if(j===i)el.classList.add("wrong");});fb.hidden=false;fb.textContent=(i===q.answer?"Benar! 🎉 ":"Belum tepat. ")+(q.explanation||"");next.disabled=false;});box.appendChild(b);});}
-document.getElementById("nextQuestion").addEventListener("click",()=>{if(!quizData.length)return;qi=(qi+1)%quizData.length;showQuestion();});
-showFlash();showQuestion();
+const materials = [{"no":1,"title":"Inflamasi, Degenerasi & Nekrosis","group":"Dasar Patologi","sections":[{"title":"Inflamasi (radang)","points":["Respons pembuluh darah dan jaringan terhadap infeksi atau kerusakan.","5 tanda kardinal: calor, rubor, tumor, dolor, functio laesa.","Akut: neutrofil dominan. Kronis: makrofag, limfosit, sel plasma.","Edema utama terjadi karena retraksi sel endotel."]},{"title":"Degenerasi & nekrosis","points":["Degenerasi hidropik terjadi saat pompa ion gagal karena energi kurang. Ini cedera reversibel.","Nekrosis = kematian sel ireversibel: koagulatif, likuefaktif, kaseosa, fibrinoid, lemak.","Apoptosis tidak menimbulkan radang, nekrosis menimbulkan radang."]}]},{"no":2,"title":"Karies, Pulpitis & Penyakit Periapikal","group":"Gigi & Pulpa","sections":[{"title":"Karies","points":["Demineralisasi enamel dan dentin oleh asam dari fermentasi gula oleh bakteri.","Bakteri utama: Streptococcus mutans, S. sobrinus, Lactobacillus.","Dentin karies: soft (harus diangkat), firm (boleh dipertahankan), hard (sehat)."]},{"title":"Pulpitis & periapikal","points":["Pulpitis reversibel bisa pulih. Pulpitis ireversibel tidak. Nekrosis pulpa tidak merespons tes listrik maupun termal.","Pulpa hanya mendapat suplai darah dari foramen apikal, jadi mudah mati saat infeksi.","Alur periapikal: akut (neutrofil) lalu kronis (limfosit, makrofag) lalu granuloma lalu abses."]}]},{"no":3,"title":"Kista Odontogen & Non-Odontogen","group":"Lesi Rahang","sections":[{"title":"Definisi","points":["Kista = rongga patologis berisi cairan atau setengah cair, dilapisi epitel, dengan dinding jaringan ikat.","Isi kista bukan pus atau darah."]},{"title":"Jenis penting","points":["Radikuler: kista periapikal, paling sering (sekitar 53,5%).","Dentigerous: mengelilingi mahkota gigi impaksi, paling sering M3 bawah.","OKC: agresif, rekurensi tinggi, berhubungan dengan sindrom Gorlin.","COC: ada ghost cell dan kalsifikasi, sering dengan odontoma.","Gingival cyst of the newborn: hilang sendiri, tidak perlu terapi."]}]},{"no":4,"title":"Tumor Odontogen (Jinak & Ganas)","group":"Lesi Rahang","sections":[{"title":"Ameloblastoma","points":["Tumor odontogen jinak paling penting; paling sering di angulus mandibula, usia 30-50 tahun.","HPA: pulau epitel dengan sel palisade, reverse polarity, dan stellate reticulum di tengah.","Rontgen: multilokuler seperti soap bubble, bisa menyebabkan resorpsi akar.","Terapi: reseksi en bloc, karena eksisi kurang luas sering kambuh."]},{"title":"Tumor lain","points":["AOT: remaja, sering anterior maksila, pola rosette, sering berhubungan dengan gigi impaksi.","Ameloblastik fibroma: anak, campuran epitel dan jaringan fibromyxoid.","Ameloblastic carcinoma: ganas, dengan atipia dan nyeri; terapi bedah radikal."]}]},{"no":5,"title":"Kelainan Perkembangan Oral & Paraoral","group":"Kelainan Bawaan","sections":[{"title":"Rahang & wajah","points":["Hemihipertrofi (hiperplasia) membuat satu sisi wajah membesar.","Parry-Romberg: atrofi progresif satu sisi wajah.","Macrognathia: rahang terlalu besar, berhubungan dengan akromegali dan penyakit Paget."]},{"title":"Lidah & gigi","points":["Makroglosia paling sering pada sindrom Beckwith-Wiedemann.","Median rhomboid glossitis: area merah di garis tengah dorsal lidah, rentan candida.","Geographic tongue: bercak yang berpindah.","Fusi (dua benih menyatu), geminasi (satu benih terbelah), concrescence (hanya sementum menyatu).","Dens in dente = invaginasi; dens evaginatus = evaginasi."]}]},{"no":6,"title":"Tumor Jinak Jaringan Lunak & Keras","group":"Lesi Jinak","sections":[{"title":"Jaringan lunak","points":["Fibroma: lesi reaktif akibat iritasi, dengan hiperparakeratosis dan kolagen padat.","Giant cell fibroma: banyak fibroblas multinukleus, sering di gingiva.","Hemangioma: fase proliferasi lalu involusi. Lymphangioma: tidak involusi, bisa krepitasi.","Schwannoma: pola Antoni A dan B, sering di lidah, S-100 positif."]},{"title":"Tulang & kartilago","points":["Osteoma: tulang matang, asimtomatik, sklerotik.","Osteoblastoma: nyeri, bisa disangka osteosarkoma pada biopsi.","Cementoblastoma: melekat pada akar, gigi biasanya vital.","Cemento-osseous dysplasia: perempuan dewasa keturunan Afrika, gigi vital, biasanya observasi saja."]}]},{"no":7,"title":"Neoplasma Kelenjar Liur","group":"Kelenjar Liur","sections":[{"title":"Epidemiologi","points":["Dari 5.739 kasus (Alsanie, 2022): 65% jinak dan 35% ganas.","Kelenjar parotis paling sering terlibat."]},{"title":"Jinak & ganas","points":["Pleomorphic adenoma: jinak paling sering, parotis, bisa kambuh bila eksisi tidak lengkap.","Warthin tumor: laki-laki perokok 50-70 tahun, kutub bawah parotis, stroma limfoid.","Mucoepidermoid carcinoma: ganas paling sering, dibagi derajat rendah, menengah, tinggi.","Adenoid cystic carcinoma: kelenjar minor palatum, pola kribriform, invasi perineural."]}]},{"no":8,"title":"Penyakit Non-Neoplastik Kelenjar Liur","group":"Kelenjar Liur","sections":[{"title":"Batu & radang","points":["Sialolitiasis: batu liur, paling sering di kelenjar submandibula.","Gejala khas: nyeri dan bengkak saat makan.","Sialadenitis: radang akut atau kronis, sering karena batu atau bakteri.","Mumps: infeksi virus, parotis bengkak bilateral."]},{"title":"Kista & lainnya","points":["Mucocele: lesi berisi lendir di bibir bawah, tanpa epitel sejati.","Ranula: mucocele di dasar mulut dari kelenjar sublingual, bisa menjalar ke leher (plunging ranula).","Sialosis: pembesaran parotis tanpa radang, bilateral, sering pada bulimia atau alkoholik.","Sjögren syndrome: autoimun, menyebabkan xerostomia dan xeroftalmia."]}]},{"no":9,"title":"Lesi Mukosa Potensial Ganas (OPMD)","group":"Lesi Mukosa","sections":[{"title":"Konsep","points":["OPMD: kelainan mukosa dengan risiko lebih tinggi berkembang menjadi karsinoma sel skuamosa.","Erythroplakia punya risiko tertinggi, lalu leukoplakia.","Lesi non-homogen lebih berisiko daripada homogen."]},{"title":"Derajat displasia","points":["Ringan: atipia di 1/3 bawah epitel.","Sedang: sampai 2/3 bawah.","Berat: lebih dari 2/3, belum menembus membran basal.","Karsinoma in situ: atipia seluruh ketebalan epitel."]},{"title":"Lesi lain","points":["OSF: terkait mengunyah pinang, trismus, sering di Asia.","OLP: striae Wickham, sawtooth rete ridges, civatte bodies."]}]},{"no":10,"title":"Epulis","group":"Lesi Gingiva","sections":[{"title":"Definisi","points":["Epulis = massa jinak di gingiva, kebanyakan lesi reaktif akibat iritasi kronis."]},{"title":"Jenis","points":["Pyogenic granuloma: banyak kapiler dan PMN, sering pada kehamilan.","Peripheral giant cell granuloma (PGCG): sel raksasa multinukleus, sering rahang bawah anterior, bisa kambuh.","Fibrous epulis: keras, tidak sakit, sering karena gigi tiruan yang tidak pas.","Ossifying epulis: ada kalsifikasi atau tulang di jaringan fibrosa."]}]},{"no":11,"title":"Penyakit Hematologi & Manifestasi Oral","group":"Hematologi","sections":[{"title":"Neutropenia & agranulositosis","points":["Neutropenia: neutrofil di bawah 2.000/µL.","Tanda oral: ulkus nekrotik nyeri, gingivitis ulseratif, tanpa pus.","Penyebab tersering: obat dan infeksi virus."]},{"title":"Leukemia & LCH","points":["Leukemia: perdarahan gusi, petekie, pembesaran gingiva, pucat.","LCH (histiositosis sel Langerhans): lesi punched-out di rahang, gigi goyah, sering pada anak.","Diagnosis LCH: HPA dan imunohistokimia CD1a dan langerin."]}]},{"no":12,"title":"Teori Tumor Ganas","group":"Onkologi","sections":[{"title":"Jinak vs ganas","points":["Ganas: pertumbuhan cepat, batas tidak tegas, atipia, metastasis.","Jinak: pertumbuhan lambat, terenkapsulasi, sel mirip normal."]},{"title":"Karsinoma sel skuamosa","points":["Faktor risiko: rokok, alkohol, pinang, HPV.","Tanda diferensiasi: keratin pearl dan intercellular bridges.","Derajat: well, moderately, dan poorly differentiated.","Penyebaran oral utama: limfatik ke kelenjar leher."]}]},{"no":13,"title":"Manifestasi Oral Penyakit Sistemik & Autoimun","group":"Sistemik","sections":[{"title":"HIV/AIDS","points":["Kandidiasis oral: tanda paling umum.","Hairy leukoplakia: bercak putih berbulu di lateral lidah, disebabkan EBV.","Sarkoma Kaposi: lesi ungu-merah, disebabkan HHV-8."]},{"title":"Penyakit lain","points":["Endokarditis: butuh antibiotik profilaksis sebelum tindakan.","Gagal ginjal: uremic stomatitis dan perdarahan, perlu penyesuaian dosis.","DM tidak terkontrol: periodontitis berat, kandidiasis, penyembuhan lambat.","Pemfigus vulgaris: antibodi terhadap desmoglein, akantolisis, lepuh pecah jadi erosi."]}]}];   // [{no,title,group,sections:[{title,points:[]}]}]
+const flashcards = [{"topic":"Inflamasi, Degenerasi & Nekrosis","front":"Sebutkan 5 tanda kardinal radang.","back":"Calor (panas), rubor (kemerahan), tumor (bengkak), dolor (nyeri), functio laesa (gangguan fungsi)."},{"topic":"Inflamasi, Degenerasi & Nekrosis","front":"Sel apa yang dominan pada inflamasi akut?","back":"Neutrofil (PMN)."},{"topic":"Inflamasi, Degenerasi & Nekrosis","front":"Pola nekrosis yang khas pada kematian jaringan kaseosa?","back":"Seperti keju, khas tuberkulosis."},{"topic":"Inflamasi, Degenerasi & Nekrosis","front":"Perbedaan utama nekrosis dan apoptosis?","back":"Nekrosis: sel membengkak lalu pecah dan menimbulkan radang. Apoptosis: sel mengecil, terprogram, tidak menimbulkan radang."},{"topic":"Karies, Pulpitis & Penyakit Periapikal","front":"Bakteri utama penyebab karies?","back":"Streptococcus mutans (juga S. sobrinus dan Lactobacillus)."},{"topic":"Karies, Pulpitis & Penyakit Periapikal","front":"Dentin karies yang harus diangkat disebut?","back":"Soft dentin (dentin terinfeksi)."},{"topic":"Karies, Pulpitis & Penyakit Periapikal","front":"Apa itu phoenix abscess?","back":"Abses akut yang muncul lagi dari dalam granuloma periapikal akibat infeksi yang masih ada."},{"topic":"Karies, Pulpitis & Penyakit Periapikal","front":"Ciri pulpitis reversibel?","back":"Nyeri tajam sebentar saat rangsang dingin atau manis, nyeri hilang beberapa detik setelah rangsang dihilangkan."},{"topic":"Kista Odontogen & Non-Odontogen","front":"Kista rahang yang paling sering?","back":"Kista radikuler (kista periapikal), sekitar 53,5%."},{"topic":"Kista Odontogen & Non-Odontogen","front":"Kista yang mengelilingi mahkota gigi impaksi?","back":"Kista dentigerous (folikuler)."},{"topic":"Kista Odontogen & Non-Odontogen","front":"Kista dengan ghost cell dan kalsifikasi?","back":"Calcifying odontogenic cyst (COC), juga disebut Gorlin cyst."},{"topic":"Kista Odontogen & Non-Odontogen","front":"Mengapa OKC harus diwaspadai?","back":"Agresif dan destruktif lokal, rekurensi tinggi, dan terkait sindrom Gorlin."},{"topic":"Tumor Odontogen (Jinak & Ganas)","front":"Ciri HPA ameloblastoma?","back":"Pulau epitel dengan sel palisade dan reverse polarity; bagian tengah berbentuk stellate reticulum."},{"topic":"Tumor Odontogen (Jinak & Ganas)","front":"Lokasi tersering ameloblastoma?","back":"Angulus mandibula (sekitar 80% di mandibula)."},{"topic":"Tumor Odontogen (Jinak & Ganas)","front":"Ciri rontgen khas ameloblastoma?","back":"Multilokuler dengan gambaran soap bubble atau honeycomb, dan bisa menyebabkan resorpsi akar."},{"topic":"Tumor Odontogen (Jinak & Ganas)","front":"Tumor odontogen remaja dengan pola rosette di anterior maksila?","back":"Adenomatoid odontogenic tumour (AOT)."},{"topic":"Kelainan Perkembangan Oral & Paraoral","front":"Perbedaan hemihipertrofi dan Parry-Romberg?","back":"Hemihipertrofi: satu sisi membesar. Parry-Romberg: satu sisi mengecil secara progresif."},{"topic":"Kelainan Perkembangan Oral & Paraoral","front":"Apa itu median rhomboid glossitis?","back":"Area merah licin berbentuk belah ketupat di garis tengah dorsal lidah, di depan papila sirkumvalata, rentan candida."},{"topic":"Kelainan Perkembangan Oral & Paraoral","front":"Beda geographic tongue dan median rhomboid glossitis?","back":"Geographic tongue: bercak merah yang berpindah. Median rhomboid: area atrofi tetap di garis tengah."},{"topic":"Kelainan Perkembangan Oral & Paraoral","front":"Beda fusi dan concrescence?","back":"Fusi: dua benih gigi menyatu sebelum atau sesudah kalsifikasi. Concrescence: penyatuan hanya lewat sementum setelah akar terbentuk."},{"topic":"Tumor Jinak Jaringan Lunak & Keras","front":"Fibroma termasuk neoplasma sejati?","back":"Tidak, lebih tepat disebut lesi reaktif akibat iritasi kronis."},{"topic":"Tumor Jinak Jaringan Lunak & Keras","front":"Ciri khas giant cell fibroma secara HPA?","back":"Banyak fibroblas stellate besar dan multinukleus di jaringan ikat superfisial."},{"topic":"Tumor Jinak Jaringan Lunak & Keras","front":"Beda hemangioma dan lymphangioma?","back":"Hemangioma mengalami involusi. Lymphangioma tidak involusi dan bisa terasa krepitasi."},{"topic":"Tumor Jinak Jaringan Lunak & Keras","front":"Tumor tulang yang melekat pada akar gigi?","back":"Cementoblastoma."},{"topic":"Neoplasma Kelenjar Liur","front":"Tumor jinak kelenjar liur paling sering?","back":"Pleomorphic adenoma, paling sering di kelenjar parotis."},{"topic":"Neoplasma Kelenjar Liur","front":"Tumor kelenjar liur ganas paling sering?","back":"Mucoepidermoid carcinoma."},{"topic":"Neoplasma Kelenjar Liur","front":"Pola HPA khas adenoid cystic carcinoma?","back":"Pola kribriform (seperti saringan berlubang) dan pola solid, dengan invasi perineural."},{"topic":"Neoplasma Kelenjar Liur","front":"Profil penderita Warthin tumor?","back":"Laki-laki perokok usia 50-70 tahun, biasanya di kutub bawah parotis."},{"topic":"Penyakit Non-Neoplastik Kelenjar Liur","front":"Lokasi tersering sialolit?","back":"Kelenjar submandibula (sekitar 80%)."},{"topic":"Penyakit Non-Neoplastik Kelenjar Liur","front":"Gejala khas sialolitiasis?","back":"Nyeri dan bengkak saat makan."},{"topic":"Penyakit Non-Neoplastik Kelenjar Liur","front":"Beda mucocele dan ranula?","back":"Mucocele: lesi bibir atau mukosa minor. Ranula: mucocele di dasar mulut dari kelenjar sublingual."},{"topic":"Penyakit Non-Neoplastik Kelenjar Liur","front":"Ciri sialosis?","back":"Pembesaran parotis bilateral tanpa radang, sering pada bulimia, alkohol, dan DM."},{"topic":"Lesi Mukosa Potensial Ganas (OPMD)","front":"Lesi dengan risiko ganas tertinggi?","back":"Erythroplakia (bercak merah)."},{"topic":"Lesi Mukosa Potensial Ganas (OPMD)","front":"Displasia berat berarti atipia sampai mana?","back":"Lebih dari 2/3 ketebalan epitel, belum menembus membran basal."},{"topic":"Lesi Mukosa Potensial Ganas (OPMD)","front":"Faktor risiko utama OSF?","back":"Mengunyah pinang (areca nut / betel quid)."},{"topic":"Lesi Mukosa Potensial Ganas (OPMD)","front":"Tanda HPA khas OLP?","back":"Sawtooth rete ridges dan civatte bodies (sel apoptotik)."},{"topic":"Epulis","front":"Definisi epulis?","back":"Massa jinak di gingiva, kebanyakan reaktif akibat iritasi kronis."},{"topic":"Epulis","front":"Epulis dengan banyak kapiler dan PMN, sering pada kehamilan?","back":"Pyogenic granuloma."},{"topic":"Epulis","front":"Ciri HPA PGCG?","back":"Stroma fibroblas dengan banyak sel raksasa multinukleus."},{"topic":"Epulis","front":"Beda pyogenic granuloma dan PGCG secara HPA?","back":"Pyogenic granuloma: kapiler dan PMN. PGCG: sel raksasa multinukleus dalam stroma fibroblas."},{"topic":"Penyakit Hematologi & Manifestasi Oral","front":"Mengapa neutropenia tidak tampak sebagai pus?","back":"Karena tidak ada neutrofil yang membentuk nanah."},{"topic":"Penyakit Hematologi & Manifestasi Oral","front":"Batas neutropenia?","back":"Neutrofil kurang dari 2.000/µL."},{"topic":"Penyakit Hematologi & Manifestasi Oral","front":"Lesi rahang punched-out pada anak, sel khas?","back":"Histiositosis sel Langerhans (LCH), sel Langerhans CD1a+ dan langerin+."},{"topic":"Penyakit Hematologi & Manifestasi Oral","front":"Tanda oral leukemia?","back":"Perdarahan gusi, petekie, pembesaran gingiva, dan pucat."},{"topic":"Teori Tumor Ganas","front":"Tanda diferensiasi skuamosa pada HPA?","back":"Keratin pearl dan intercellular bridges."},{"topic":"Teori Tumor Ganas","front":"Penyebaran utama karsinoma oral?","back":"Limfatik ke kelenjar leher."},{"topic":"Teori Tumor Ganas","front":"Karsinoma berasal dari jaringan apa?","back":"Epitel. Sarkoma berasal dari mesenkim."},{"topic":"Teori Tumor Ganas","front":"Tanda bahaya lesi di mulut?","back":"Ulkus lebih dari 2 minggu, lesi menetap, benjolan keras di leher, gigi goyah tanpa sebab."},{"topic":"Manifestasi Oral Penyakit Sistemik & Autoimun","front":"Virus penyebab hairy leukoplakia?","back":"Epstein-Barr virus (EBV)."},{"topic":"Manifestasi Oral Penyakit Sistemik & Autoimun","front":"Virus penyebab sarkoma Kaposi?","back":"HHV-8."},{"topic":"Manifestasi Oral Penyakit Sistemik & Autoimun","front":"Target antibodi pada pemfigus vulgaris?","back":"Desmoglein (protein perekat antar-sel epitel)."},{"topic":"Manifestasi Oral Penyakit Sistemik & Autoimun","front":"Ciri HPA candidiasis?","back":"Hifa dan pseudohifa yang tampak magenta pada pewarnaan PAS."}];   // [{topic,front,back}]
+const quizData = [{"topic":"Inflamasi, Degenerasi & Nekrosis","question":"Pada inflamasi kronis, sel yang dominan adalah...","options":["Neutrofil","Eosinofil","Makrofag dan limfosit","Basofil"],"answer":2,"explanation":"Inflamasi kronis didominasi makrofag, limfosit, dan sel plasma."},{"topic":"Inflamasi, Degenerasi & Nekrosis","question":"Nekrosis pada infark organ padat umumnya berpola...","options":["Likuefaktif","Koagulatif","Kaseosa","Fibrinoid"],"answer":1,"explanation":"Iskemia pada organ padat menghasilkan nekrosis koagulatif, arsitektur jaringan masih terlihat."},{"topic":"Inflamasi, Degenerasi & Nekrosis","question":"Pankreatitis menyebabkan nekrosis tipe...","options":["Lemak","Kaseosa","Likuefaktif","Koagulatif"],"answer":0,"explanation":"Lipase pankreas merusak jaringan lemak sehingga disebut nekrosis lemak."},{"topic":"Karies, Pulpitis & Penyakit Periapikal","question":"Dentin karies yang masih boleh dipertahankan adalah...","options":["Soft dentin","Firm dentin","Dentin nekrotik","Dentin tersier"],"answer":1,"explanation":"Firm dentin masih bisa remineralisasi bila pulpa vital."},{"topic":"Karies, Pulpitis & Penyakit Periapikal","question":"Granuloma periapikal terbentuk dari...","options":["Pulpitis reversibel","Periodontitis apikalis kronis yang berlanjut","Karies hard dentin","Hiperemia pulpa"],"answer":1,"explanation":"Radang kronis periapikal yang terus berlanjut membentuk massa jaringan granulasi."},{"topic":"Karies, Pulpitis & Penyakit Periapikal","question":"Sel dominan pada periodontitis apikalis akut adalah...","options":["Neutrofil","Limfosit","Sel plasma","Histiosit"],"answer":0,"explanation":"Fase akut didominasi neutrofil; kronis didominasi limfosit dan makrofag."},{"topic":"Kista Odontogen & Non-Odontogen","question":"Kista yang paling sering terjadi pada rahang adalah...","options":["Dentigerous","Radikuler","OKC","Gingival cyst"],"answer":1,"explanation":"Kista radikuler adalah yang paling sering, sekitar 53,5%."},{"topic":"Kista Odontogen & Non-Odontogen","question":"Kista yang hilang sendiri tanpa terapi adalah...","options":["OKC","Dentigerous","Gingival cyst of the newborn","Kista radikuler"],"answer":2,"explanation":"Epstein pearls dan Bohn nodules pada bayi baru lahir hilang sendiri."},{"topic":"Kista Odontogen & Non-Odontogen","question":"Kista ganas dan rekurensi tinggi yang terkait sindrom Gorlin adalah...","options":["Kista radikuler","OKC","Kista dermoid","Kista branchiogenik"],"answer":1,"explanation":"OKC dikenal agresif dan terkait sindrom basal cell nevus (Gorlin)."},{"topic":"Tumor Odontogen (Jinak & Ganas)","question":"Terapi yang dianjurkan untuk ameloblastoma adalah...","options":["Kuretase saja","Reseksi en bloc dengan rekonstruksi","Kemoterapi","Observasi"],"answer":1,"explanation":"Reseksi en bloc mengurangi risiko kambuh."},{"topic":"Tumor Odontogen (Jinak & Ganas)","question":"Tumor odontogen ganas dengan atipia dan nyeri adalah...","options":["AOT","Ameloblastik fibroma","Ameloblastic carcinoma","Odontoma"],"answer":2,"explanation":"Ameloblastic carcinoma adalah tumor odontogen ganas yang memerlukan bedah radikal."},{"topic":"Tumor Odontogen (Jinak & Ganas)","question":"Usia tersering ameloblastoma adalah...","options":["Anak di bawah 10 tahun","Remaja 10-20 tahun","Dewasa 30-50 tahun","Di atas 70 tahun"],"answer":2,"explanation":"Ameloblastoma paling sering terjadi pada usia 30-50 tahun."},{"topic":"Kelainan Perkembangan Oral & Paraoral","question":"Makroglosia paling sering dikaitkan dengan sindrom...","options":["Down","Beckwith-Wiedemann","Treacher Collins","Pierre Robin"],"answer":1,"explanation":"Sindrom Beckwith-Wiedemann paling sering berhubungan dengan makroglosia."},{"topic":"Kelainan Perkembangan Oral & Paraoral","question":"Dens in dente paling sering pada gigi...","options":["Molar 1 bawah","Insisivus lateral maksila","Kaninus bawah","Premolar 2 atas"],"answer":1,"explanation":"Dens in dente paling sering pada insisivus lateral maksila."},{"topic":"Kelainan Perkembangan Oral & Paraoral","question":"Talon cusp terletak di...","options":["Bukal molar","Lingual insisivus","Oklusal premolar","Palatum"],"answer":1,"explanation":"Talon cusp adalah tonjol seperti cakar di sisi lingual insisivus."},{"topic":"Tumor Jinak Jaringan Lunak & Keras","question":"Lesi yang paling mungkin disangka osteosarkoma pada biopsi adalah...","options":["Osteoma","Osteoblastoma","Chondroma","Cementoblastoma"],"answer":1,"explanation":"Osteoblas pada osteoblastoma bisa tampak besar dan atipik."},{"topic":"Tumor Jinak Jaringan Lunak & Keras","question":"Cemento-osseous dysplasia paling sering pada...","options":["Laki-laki muda","Perempuan dewasa","Anak","Lansia laki-laki"],"answer":1,"explanation":"COD lebih sering pada perempuan dewasa, dan sering pada keturunan Afrika."},{"topic":"Tumor Jinak Jaringan Lunak & Keras","question":"Schwannoma paling sering ditemukan di...","options":["Gingiva","Lidah","Palatum keras","Bibir"],"answer":1,"explanation":"Schwannoma oral paling sering di lidah."},{"topic":"Neoplasma Kelenjar Liur","question":"Kelenjar tempat AdCC paling sering adalah...","options":["Parotis","Submandibula","Kelenjar minor palatum","Sublingual"],"answer":2,"explanation":"AdCC paling sering di kelenjar minor palatum."},{"topic":"Neoplasma Kelenjar Liur","question":"Tumor kelenjar liur yang paling sering di kelenjar parotis adalah...","options":["Warthin tumor","Pleomorphic adenoma","Acinic cell","Salivary duct carcinoma"],"answer":1,"explanation":"Pleomorphic adenoma adalah tumor jinak paling sering di parotis."},{"topic":"Neoplasma Kelenjar Liur","question":"Derajat mucoepidermoid carcinoma yang prognosisnya paling buruk adalah...","options":["Low grade","Intermediate grade","High grade","Semua sama"],"answer":2,"explanation":"High grade memiliki sel epidermoid dominan, atipia berat, dan prognosis buruk."},{"topic":"Penyakit Non-Neoplastik Kelenjar Liur","question":"Mucocele tidak memiliki...","options":["Lendir","Dinding jaringan granulasi","Epitel sejati","Makrofag berbusa"],"answer":2,"explanation":"Mucocele tidak punya epitel sejati."},{"topic":"Penyakit Non-Neoplastik Kelenjar Liur","question":"Pembesaran parotis bilateral tanpa radang sering dikaitkan dengan...","options":["Sialolit","Sialosis","Mumps","Ranula"],"answer":1,"explanation":"Sialosis adalah pembesaran tanpa radang, sering pada bulimia dan alkoholik."},{"topic":"Penyakit Non-Neoplastik Kelenjar Liur","question":"Penyakit autoimun dengan xerostomia dan xeroftalmia adalah...","options":["Mumps","Sialolitiasis","Sjögren syndrome","Sialosis"],"answer":2,"explanation":"Sjögren syndrome menyebabkan mulut dan mata kering."},{"topic":"Lesi Mukosa Potensial Ganas (OPMD)","question":"Pada leukoplakia, lesi yang lebih berisiko ganas adalah...","options":["Homogen","Non-homogen","Tipis dan halus","Yang berada di gingiva"],"answer":1,"explanation":"Lesi non-homogen berbintik dan berbenjol lebih berisiko."},{"topic":"Lesi Mukosa Potensial Ganas (OPMD)","question":"Atipia di seluruh ketebalan epitel disebut...","options":["Displasia ringan","Displasia sedang","Karsinoma in situ","Hiperplasia"],"answer":2,"explanation":"Karsinoma in situ berarti atipia di seluruh epitel, membran basal masih utuh."},{"topic":"Lesi Mukosa Potensial Ganas (OPMD)","question":"Trismus dan fibrosis submukosa paling sering dikaitkan dengan...","options":["OLP","OSF","Erythroplakia","Epulis"],"answer":1,"explanation":"OSF menyebabkan trismus dan terkait kebiasaan mengunyah pinang."},{"topic":"Epulis","question":"Epulis yang paling sering pada wanita hamil adalah...","options":["PGCG","Pyogenic granuloma","Fibrous epulis","Ossifying epulis"],"answer":1,"explanation":"Pyogenic granuloma sering pada kehamilan."},{"topic":"Epulis","question":"Epulis dengan sel raksasa multinukleus adalah...","options":["Fibrous epulis","Pyogenic granuloma","PGCG","Congenital epulis"],"answer":2,"explanation":"PGCG memiliki sel raksasa multinukleus dalam stroma fibroblas."},{"topic":"Epulis","question":"Epulis yang keras dan tidak sakit, biasanya dari iritasi gigi tiruan, adalah...","options":["Pyogenic granuloma","PGCG","Fibrous epulis","Ossifying epulis"],"answer":2,"explanation":"Fibrous epulis keras dan tidak sakit."},{"topic":"Penyakit Hematologi & Manifestasi Oral","question":"Ulkus nekrotik nyeri tanpa pus sering terlihat pada...","options":["Neutropenia","Sialolitiasis","Epulis","Fibroma"],"answer":0,"explanation":"Neutropenia menghilangkan respons pembentukan pus."},{"topic":"Penyakit Hematologi & Manifestasi Oral","question":"Lesi punched-out pada rahang dan gigi goyah pada anak adalah tanda...","options":["LCH","Ameloblastoma","Mucocele","Sjögren"],"answer":0,"explanation":"LCH menyebabkan lesi tulang punched-out dan gigi goyah."},{"topic":"Penyakit Hematologi & Manifestasi Oral","question":"Nilai neutrofil normal dewasa kira-kira...","options":["0,1-0,6","2,0-7,5 x10^3/µL","150-450","4,3-5"],"answer":1,"explanation":"Nilai neutrofil dilengkapi dari textbook karena terpotong di slide."},{"topic":"Teori Tumor Ganas","question":"Karsinoma sel skuamosa oral paling sering terjadi pada...","options":["Anak","Laki-laki 50-70 tahun","Bayi","Perempuan muda"],"answer":1,"explanation":"Penderita laki-laki usia 50-70 tahun paling sering."},{"topic":"Teori Tumor Ganas","question":"Pada poorly differentiated SCC, yang tidak ditemukan adalah...","options":["Inti pleomorfik","Banyak mitosis","Keratin pearl","Invasi"],"answer":2,"explanation":"Poorly differentiated tidak membentuk keratin pearl."},{"topic":"Teori Tumor Ganas","question":"Melanoma berasal dari sel...","options":["Fibroblas","Melanosit","Endotel","Osteoblas"],"answer":1,"explanation":"Melanoma berasal dari melanosit."},{"topic":"Manifestasi Oral Penyakit Sistemik & Autoimun","question":"Tanda oral awal HIV yang paling umum adalah...","options":["Kandidiasis","Sialolit","Ameloblastoma","Epulis"],"answer":0,"explanation":"Kandidiasis oral adalah tanda paling umum pada HIV."},{"topic":"Manifestasi Oral Penyakit Sistemik & Autoimun","question":"Pada pemfigus vulgaris, sel terlepas karena...","options":["Akantolisis","Nekrosis koagulatif","Kalsifikasi","Hiperkeratosis"],"answer":0,"explanation":"Akantolisis adalah lepasnya hubungan antar-sel epitel."},{"topic":"Manifestasi Oral Penyakit Sistemik & Autoimun","question":"Pasien dengan endokarditis yang akan dicabut giginya membutuhkan...","options":["Antibiotik profilaksis","Dialisis","Radioterapi","Steroid"],"answer":0,"explanation":"Antibiotik profilaksis diperlukan untuk mencegah infeksi katup jantung."}];      // [{topic,question,options,answer,explanation}]
+
+document.getElementById("topicCount").textContent = materials.length + " Materi";
+
+/* ---------- Materi ---------- */
+const KEY_OK = "patomul-dipahami";
+const understood = JSON.parse(localStorage.getItem(KEY_OK) || "{}");
+function saveUnderstood(){ try{ localStorage.setItem(KEY_OK, JSON.stringify(understood)); }catch(e){} }
+
+const grid = document.getElementById("grid");
+function renderList(list){
+  grid.innerHTML = "";
+  if(!list.length){ grid.innerHTML = '<p class="small">Materi tidak ditemukan.</p>'; return; }
+  list.forEach(m => {
+    const b = document.createElement("button");
+    b.className = "item"; b.type = "button";
+    b.innerHTML = '<span class="num"></span><h3></h3><p></p><span class="tag"></span>';
+    b.querySelector(".num").textContent = String(m.no).padStart(2,"0");
+    b.querySelector("h3").textContent = m.title;
+    b.querySelector("p").textContent = m.group;
+    b.querySelector(".tag").textContent = m.sections.length + " bagian · buka materi →";
+    b.addEventListener("click", () => openMaterial(m.no));
+    grid.appendChild(b);
+  });
+}
+document.getElementById("search").addEventListener("input", e => {
+  const q = e.target.value.toLowerCase().trim();
+  renderList(materials.filter(m => {
+    const text = [m.title, m.group, ...m.sections.flatMap(s => [s.title, ...s.points])].join(" ").toLowerCase();
+    return text.includes(q);
+  }));
+});
+
+function splitPoint(text){
+  // "Judul: isi" -> judul dibuat sorot
+  const i = text.indexOf(":");
+  if(i > 0 && i < 60){
+    return '<span class="kw">' + esc(text.slice(0,i)) + '</span>' + esc(text.slice(i));
+  }
+  return esc(text);
+}
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+let currentNo = null;
+function openMaterial(no){
+  currentNo = no;
+  const idx = materials.findIndex(m => m.no === no);
+  const m = materials[idx];
+  const body = document.getElementById("detailBody");
+  body.innerHTML = "";
+
+  const head = document.createElement("div");
+  head.className = "dark";
+  head.innerHTML = '<div class="dhead"><div class="dnum"></div><div style="flex:1"><div class="dbadges"><span class="pill"></span></div><div class="dtitle"></div></div></div>';
+  head.querySelector(".dnum").textContent = String(m.no).padStart(2,"0");
+  head.querySelector(".pill").textContent = m.group;
+  head.querySelector(".dtitle").textContent = m.title;
+  body.appendChild(head);
+
+  m.sections.forEach((s, si) => {
+    const key = m.no + "-" + si;
+    const card = document.createElement("div");
+    card.className = "dark";
+    const done = !!understood[key];
+    card.innerHTML =
+      '<div class="dhead"><div class="dnum"></div><div style="flex:1">' +
+      '<div class="dbadges"><span class="pill"></span><button class="pill todo"></button></div>' +
+      '<div class="dtitle"></div></div></div>';
+    card.querySelector(".dnum").textContent = si + 1;
+    card.querySelector(".pill").textContent = "Bagian " + (si + 1) + " dari " + m.sections.length;
+    const btn = card.querySelector(".pill.todo");
+    btn.className = "pill " + (done ? "ok" : "todo");
+    btn.textContent = done ? "✓ Dipahami" : "Tandai dipahami";
+    btn.addEventListener("click", () => {
+      understood[key] = !understood[key];
+      if(!understood[key]) delete understood[key];
+      saveUnderstood();
+      openMaterial(m.no);
+    });
+    card.querySelector(".dtitle").textContent = s.title;
+
+    const [first, ...rest] = s.points;
+    const key1 = document.createElement("div");
+    key1.className = "keybox";
+    key1.innerHTML = '<div class="lbl">💡 Poin kunci</div><p>' + splitPoint(first) + '</p>';
+    card.appendChild(key1);
+
+    if(rest.length){
+      const h = document.createElement("div");
+      h.className = "dsub"; h.textContent = "Hal penting";
+      card.appendChild(h);
+      const ul = document.createElement("ul");
+      rest.forEach(p => { const li = document.createElement("li"); li.innerHTML = splitPoint(p); ul.appendChild(li); });
+      card.appendChild(ul);
+    }
+    body.appendChild(card);
+  });
+
+  const nav = document.createElement("div");
+  nav.className = "dnav";
+  const prev = materials[idx-1], next = materials[idx+1];
+  nav.innerHTML = '<span></span><span></span>';
+  if(prev){ const b = document.createElement("button"); b.className="btn soft"; b.textContent = "← " + prev.title; b.onclick = () => openMaterial(prev.no); nav.children[0].appendChild(b); }
+  if(next){ const b = document.createElement("button"); b.className="btn primary"; b.textContent = next.title + " →"; b.onclick = () => openMaterial(next.no); nav.children[1].appendChild(b); }
+  body.appendChild(nav);
+
+  document.getElementById("list").style.display = "none";
+  document.getElementById("detail").classList.add("show");
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+document.getElementById("backBtn").addEventListener("click", () => {
+  document.getElementById("detail").classList.remove("show");
+  document.getElementById("list").style.display = "block";
+});
+
+/* ---------- Tab ---------- */
+document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".tab").forEach(x => x.classList.toggle("active", x === b));
+  document.querySelectorAll(".panel").forEach(x => x.classList.toggle("active", x.id === b.dataset.tab));
+  if(b.dataset.tab !== "materi"){
+    document.getElementById("detail").classList.remove("show");
+    document.getElementById("list").style.display = "block";
+  }
+}));
+
+/* ---------- Flashcard ---------- */
+let fi = 0, flipped = false;
+function showFlash(){
+  const face = document.getElementById("flashFace");
+  if(!flashcards.length){ face.textContent = "Belum ada kartu."; return; }
+  const c = flashcards[fi];
+  document.getElementById("flashTitle").textContent = c.topic;
+  face.textContent = flipped ? c.back : c.front;
+  document.getElementById("flip").textContent = flipped ? "Lihat pertanyaan" : "Lihat jawaban";
+  document.getElementById("flashProgress").textContent = (fi+1) + " / " + flashcards.length + " kartu";
+}
+function flip(){ if(!flashcards.length) return; flipped = !flipped; showFlash(); }
+document.getElementById("flip").addEventListener("click", flip);
+document.getElementById("flashFace").addEventListener("click", flip);
+document.getElementById("flashFace").addEventListener("keydown", e => { if(e.key==="Enter"||e.key===" "){ e.preventDefault(); flip(); } });
+document.getElementById("flashPrev").addEventListener("click", () => { if(!flashcards.length) return; fi = (fi-1+flashcards.length)%flashcards.length; flipped = false; showFlash(); });
+document.getElementById("flashNext").addEventListener("click", () => { if(!flashcards.length) return; fi = (fi+1)%flashcards.length; flipped = false; showFlash(); });
+document.getElementById("shuffle").addEventListener("click", () => {
+  if(!flashcards.length) return;
+  for(let i=flashcards.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [flashcards[i],flashcards[j]]=[flashcards[j],flashcards[i]]; }
+  fi = 0; flipped = false; showFlash();
+});
+
+/* ---------- Kuis ---------- */
+let qi = 0, answered = false;
+function showQuestion(){
+  const box = document.getElementById("answers"), fb = document.getElementById("quizFeedback"), next = document.getElementById("nextQuestion");
+  box.innerHTML = ""; fb.hidden = true; next.disabled = true; answered = false;
+  if(!quizData.length){ document.getElementById("question").textContent = "Belum ada soal."; return; }
+  const q = quizData[qi];
+  document.getElementById("quizTitle").textContent = q.topic;
+  document.getElementById("question").textContent = q.question;
+  document.getElementById("quizProgress").textContent = "Soal " + (qi+1) + " dari " + quizData.length;
+  q.options.forEach((opt, i) => {
+    const b = document.createElement("button");
+    b.className = "answer";
+    b.textContent = String.fromCharCode(65+i) + ". " + opt;
+    b.addEventListener("click", () => {
+      if(answered) return;
+      answered = true;
+      [...box.children].forEach((el, j) => {
+        el.disabled = true;
+        if(j === q.answer) el.classList.add("correct");
+        else if(j === i) el.classList.add("wrong");
+      });
+      fb.hidden = false;
+      fb.textContent = (i === q.answer ? "Benar! 🎉 " : "Belum tepat. ") + (q.explanation || "");
+      next.disabled = false;
+    });
+    box.appendChild(b);
+  });
+}
+document.getElementById("nextQuestion").addEventListener("click", () => {
+  if(!quizData.length) return;
+  qi = (qi+1)%quizData.length; showQuestion();
+});
+
+renderList(materials);
+showFlash();
+showQuestion();
 </script>
-</body></html>
+</body>
+</html>
